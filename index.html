@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snapchat-Style AR Wig Filter</title>
+
+<!-- A-Frame -->
+<script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+<!-- MindAR Face Tracking -->
+<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.2/dist/mindar-face-aframe.prod.js"></script>
+
+<style>
+.wig-menu {
+  position: fixed;
+  bottom: 10px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  z-index: 999;
+}
+.wig-menu button {
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="wig-menu">
+  <button onclick="selectWig('wig1')">Wig 1</button>
+  <button onclick="selectWig('wig2')">Wig 2</button>
+  <button onclick="selectWig('wig3')">Wig 3</button>
+</div>
+
+<script>
+
+// Hide all wigs and show selected one
+function selectWig(id){
+  document.querySelectorAll('.wig').forEach(w => w.setAttribute('visible', false));
+  document.querySelector("#"+id).setAttribute('visible', true);
+
+
+}
+
+</script>
+
+<a-scene
+  mindar-face="autoStart: true;"
+  embedded
+  color-space="sRGB"
+  renderer="colorManagement: true, physicallyCorrectLights"
+  vr-mode-ui="enabled:false"
+  device-orientation-permission-ui="enabled:true"
+>
+
+  <a-camera position="0 0 0"></a-camera>
+
+  <a-entity mindar-face-target="anchorIndex: 10">
+
+    <!-- Wig 1: Spiky layered hair -->
+    <a-entity id="w1" class="wig" visible="true" position="0 0.15 0">
+      <a-cone color="#ff0000" radius-bottom="0.25" radius-top="0" height="0.12" position="0 0.05 0"></a-cone>
+      <a-cone color="#ff4444" radius-bottom="0.2" radius-top="0" height="0.12" position="0 0.12 0"></a-cone>
+      <a-cone color="#ff8888" radius-bottom="0.15" radius-top="0" height="0.12" position="0 0.19 0"></a-cone>
+    </a-entity>
+
+    <!-- Wig 2: Rounded afro style -->
+    <a-entity id="wig2" class="wig" visible="false" position="0 0.15 0">
+      <a-sphere color="#00ff00" radius="0.2" position="0 0.12 0"></a-sphere>
+      <a-sphere color="#22ff22" radius="0.18" position="0 0.22 0"></a-sphere>
+      <a-sphere color="#44ff44" radius="0.16" position="0 0.3 0"></a-sphere>
+    </a-entity>
+
+    <!-- Wig 3: Layered bob -->
+    <a-entity id="wig3" class="wig" visible="false" position="0 0.15 0">
+      <a-box color="#0000ff" depth="0.25" height="0.08" width="0.4" position="0 0.1 0"></a-box>
+      <a-box color="#3333ff" depth="0.2" height="0.08" width="0.35" position="0 0.18 0"></a-box>
+      <a-box color="#6666ff" depth="0.15" height="0.08" width="0.3" position="0 0.26 0"></a-box>
+    </a-entity>
+
+  </a-entity>
+</a-scene>
+
+</body>
+</html>
